@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dony-G Shop - Usimamizi wa Duka</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slateBg: '#F8FAFC',
+                        slateDark: '#0F172A',
+                        brandGreen: '#16A34A',
+                        brandGreenLight: '#DCFCE7',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbars nicely while keeping scrollability */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Crisp flat card border */
+        .flat-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+        }
+        /* Number input arrows removal */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col max-w-md mx-auto bg-slateBg border-x border-slate-200 relative shadow-none">
+
+    <!-- ========================================== -->
+    <!-- CONSISTENT TOP HEADER (ALL 6 SCREENS)      -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+        <button id="btnOpenProfile" onclick="openProfileModal()" class="flex items-center gap-3 text-left w-full focus:outline-none">
+            <div class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+                <i data-lucide="user" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+                <h1 id="headerShopName" class="text-[15px] font-bold text-slateDark truncate leading-tight">Dony-G Shop</h1>
+                <p id="headerOwnerName" class="text-xs text-slate-500 truncate mt-0.5">Doni G - Mwenye Duka</p>
+            </div>
+            <div class="text-slate-400 shrink-0">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+            </div>
+        </button>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- MAIN SCROLLABLE CONTENT AREA               -->
+    <!-- ========================================== -->
+    <main id="appMain" class="flex-1 overflow-y-auto px-4 pt-4 pb-28 no-scrollbar">
+        <!-- Dynamic Screen Content Rendered Here -->
+    </main>
+
+    <!-- ========================================== -->
+    <!-- TOAST NOTIFICATION                         -->
+    <!-- ========================================== -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-200">
+        <div id="toastInner" class="bg-slateDark text-white text-xs font-medium px-4 py-2.5 rounded-xl flex items-center gap-2 border border-slate-700">
+            <i id="toastIcon" data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+            <span id="toastMessage">Imefanikiwa!</span>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CONSISTENT BOTTOM NAVIGATION (EXACTLY 6)   -->
+    <!-- ========================================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-white border-t border-slate-200 pb-safe">
+        <div class="grid grid-cols-6 gap-0.5 px-1 py-1.5">
+            <button onclick="navigate('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors">
+                <i data-lucide="home" class="w-4 h-4 mb-0.5"></i>
+                <span class="text-[10px] font-medium leading-tight">Nyumbani</span>
+            </button>
+            <button onclick="navigate('uza')" id="nav-uza" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors">
+                <i data-lucide="shopping-cart" class="w-4 h-4 mb-0.5"></i>
+                <span class="text-[10px] font-medium leading-tight">Uza</span>
+            </button>
+            <button onclick="navigate('madeni')" id="nav-madeni" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors">
+                <i data-lucide="receipt" class="w-4 h-4 mb-0.5"></i>
+                <span class="text-[10px] font-medium leading-tight">Madeni</span>
+            </button>
+            <button onclick="navigate('matumizi')" id="nav-matumizi" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors">
+                <i data-lucide="wallet" class="w-4 h-4 mb-0.5"></i>
+                <span class="text-[10px] font-medium leading-tight">Matumizi</span>
+            </button>
+            <button onclick="navigate('stoo')" id="nav-stoo" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors">
+                <i data-lucide="box" class="w-4 h-4 mb-0.5"></i>
+                <span class="text-[10px] font-medium leading-tight truncate max-w-full">Stoo/Bidhaa</span>
+            </button>
+            <button onclick="navigate('ripoti')" id="nav-ripoti" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 mb-0.5"></i>
+                <span class="text-[10px] font-medium leading-tight">Ripoti</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- UNIVERSAL MODAL BACKDROP                   -->
+    <!-- ========================================== -->
+    <div id="modalOverlay" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] hidden items-center justify-center p-4">
+        <div id="modalContent" class="bg-white border border-slate-200 rounded-2xl w-full max-w-sm p-5 max-h-[90vh] overflow-y-auto">
+            <!-- Modal content injected here -->
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- APPLICATION LOGIC                          -->
+    <!-- ========================================== -->
+    <script>
+        // Storage Key
+        const STORAGE_KEY = 'dony_g_shop_data_v1';
+
+        // Default Seed Data
+        const defaultData = {
+            profile: {
+                shopName: 'Dony-G Shop',
+                ownerName: 'Doni G - Mwenye Duka'
+            },
+            products: [
+                { id: 'p1', name: 'Sukari', unit: 'kg', stock: 200, buyPrice: 2500, sellPrice: 3000, lastSoldAt: 0 },
+                { id: 'p2', name: 'Mafuta ya kula', unit: 'lita', stock: 24, buyPrice: 4800, sellPrice: 5500, lastSoldAt: 0 },
+                { id: 'p3', name: 'Sabuni ya mche', unit: 'mche', stock: 40, buyPrice: 1200, sellPrice: 1500, lastSoldAt: 0 },
+                { id: 'p4', name: 'Chumvi', unit: 'pkt', stock: 120, buyPrice: 600, sellPrice: 800, lastSoldAt: 0 },
+                { id: 'p5', name: 'Ngano', unit: 'kg', stock: 85, buyPrice: 1800, sellPrice: 2200, lastSoldAt: 0 },
+                { id: 'p6', name: 'Mchele', unit: 'kg', stock: 150, buyPrice: 2000, sellPrice: 2400, lastSoldAt: 0 }
+            ],
+            sales: [], // { id, dateISO, timestamp, items: [{ productId, name, qty, buyPrice, sellPrice, discount, total }], totalAmount, totalCogs }
+            debts: [], // { id, customerName, description, totalAmount, paidAmount, dateISO, timestamp }
+            expenses: [] // { id, category, description, source, amount, dateISO, timestamp }
+        };
+
+        // App State
+        let state = {
+            data: null,
+            currentScreen: 'home',
+            reportFilter: 'siku', // 'siku' | 'wiki' | 'mwezi'
+            search: { uza: '', madeni: '', matumizi: '', stoo: '' },
+            // Selected row ID for Hariri / Futa toolbar actions
+            selectedId: { uza: null, madeni: null, matumizi: null, stoo: null },
+            // POS draft: map of productId -> { qty: number, discount: number }
+            posDraft: {},
+            // Undo / Redo Stacks
+            history: {
+                uza: { past: [], future: [] },
+                madeni: { past: [], future: [] },
+                matumizi: { past: [], future: [] },
+                stoo: { past: [], future: [] }
+            }
+        };
+
+        // Utility: Format Number with Commas (Tsh)
+        function formatTsh(num) {
+            const n = Math.round(Number(num) || 0);
+            return n.toLocaleString('en-US');
+        }
+
+        // Utility: Get Today's Date in Swahili DD/MM/YYYY format
+        function getTodayFormatted() {
+            const d = new Date();
+            const day = String(d.getDate()).padStart(2, '0');
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const year = d.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+
+        // Utility: Get Today's Date ISO YYYY-MM-DD (local time)
+        function getTodayISO() {
+            const d = new Date();
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        // Utility: Generate Unique ID
+        function genId(prefix = 'id') {
+            return `${prefix}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+        }
+
+        // Load Data from localStorage
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state.data = {
+                        profile: parsed.profile || defaultData.profile,
+                        products: Array.isArray(parsed.products) ? parsed.products : defaultData.products,
+                        sales: Array.isArray(parsed.sales) ? parsed.sales : [],
+                        debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+                        expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+                    };
+                } else {
+                    state.data = JSON.parse(JSON.stringify(defaultData));
+                    saveData();
+                }
+            } catch (err) {
+                console.error('Error loading data:', err);
+                state.data = JSON.parse(JSON.stringify(defaultData));
+            }
+        }
+
+        // Save Data to localStorage
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+            } catch (err) {
+                showToast('Imeshindwa kuhifadhi data!', 'error');
+            }
+        }
+
+        // Deep Clone Helper
+        function clone(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        // Push to Undo Stack
+        function pushHistory(module) {
+            if (module === 'uza') {
+                state.history.uza.past.push(clone(state.posDraft));
+                if (state.history.uza.past.length > 20) state.history.uza.past.shift();
+                state.history.uza.future = [];
+            } else if (module === 'stoo') {
+                state.history.stoo.past.push(clone(state.data.products));
+                if (state.history.stoo.past.length > 20) state.history.stoo.past.shift();
+                state.history.stoo.future = [];
+            } else if (module === 'madeni') {
+                state.history.madeni.past.push(clone(state.data.debts));
+                if (state.history.madeni.past.length > 20) state.history.madeni.past.shift();
+                state.history.madeni.future = [];
+            } else if (module === 'matumizi') {
+                state.history.matumizi.past.push(clone(state.data.expenses));
+                if (state.history.matumizi.past.length > 20) state.history.matumizi.past.shift();
+                state.history.matumizi.future = [];
+            }
+        }
+
+        // Undo Action
+        function performUndo(module) {
+            const h = state.history[module];
+            if (!h || h.past.length === 0) {
+                showToast('Hakuna cha kurudisha nyuma', 'info');
+                return;
+            }
+            if (module === 'uza') {
+                h.future.push(clone(state.posDraft));
+                state.posDraft = h.past.pop();
+            } else if (module === 'stoo') {
+                h.future.push(clone(state.data.products));
+                state.data.products = h.past.pop();
+                saveData();
+            } else if (module === 'madeni') {
+                h.future.push(clone(state.data.debts));
+                state.data.debts = h.past.pop();
+                saveData();
+            } else if (module === 'matumizi') {
+                h.future.push(clone(state.data.expenses));
+                state.data.expenses = h.past.pop();
+                saveData();
+            }
+            renderCurrentScreen();
+            showToast('Imerudishwa nyuma');
+        }
+
+        // Redo Action
+        function performRedo(module) {
+            const h = state.history[module];
+            if (!h || h.future.length === 0) {
+                showToast('Hakuna cha kupeleka mbele', 'info');
+                return;
+            }
+            if (module === 'uza') {
+                h.past.push(clone(state.posDraft));
+                state.posDraft = h.future.pop();
+            } else if (module === 'stoo') {
+                h.past.push(clone(state.data.products));
+                state.data.products = h.future.pop();
+                saveData();
+            } else if (module === 'madeni') {
+                h.past.push(clone(state.data.debts));
+                state.data.debts = h.future.pop();
+                saveData();
+            } else if (module === 'matumizi') {
+                h.past.push(clone(state.data.expenses));
+                state.data.expenses = h.future.pop();
+                saveData();
+            }
+            renderCurrentScreen();
+            showToast('Imepelekwa mbele');
+        }
+
+        // Toast Notification
+        let toastTimer = null;
+        function showToast(msg, type = 'success') {
+            const el = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+            msgEl.textContent = msg;
+            if (type === 'error') {
+                iconEl.setAttribute('data-lucide', 'alert-circle');
+                iconEl.className = 'w-4 h-4 text-red-400';
+            } else if (type === 'info') {
+                iconEl.setAttribute('data-lucide', 'info');
+                iconEl.className = 'w-4 h-4 text-blue-400';
+            } else {
+                iconEl.setAttribute('data-lucide', 'check-circle');
+                iconEl.className = 'w-4 h-4 text-green-400';
+            }
+            lucide.createIcons();
+            el.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('hidden');
+            }, 2500);
+        }
+
+        // Update Top Header
+        function updateHeader() {
+            document.getElementById('headerShopName').textContent = state.data.profile.shopName || 'Dony-G Shop';
+            document.getElementById('headerOwnerName').textContent = state.data.profile.ownerName || 'Doni G - Mwenye Duka';
+        }
+
+        // Navigation
+        function navigate(screen) {
+            state.currentScreen = screen;
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-brandGreenLight', 'text-brandGreen', 'font-semibold');
+                btn.classList.add('text-slate-500');
+            });
+            const activeBtn = document.getElementById(`nav-${screen}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-500');
+                activeBtn.classList.add('bg-brandGreenLight', 'text-brandGreen', 'font-semibold');
+            }
+            renderCurrentScreen();
+        }
+
+        // Render Current Screen
+        function renderCurrentScreen() {
+            const main = document.getElementById('appMain');
+            if (state.currentScreen === 'home') main.innerHTML = renderHome();
+            else if (state.currentScreen === 'uza') main.innerHTML = renderUza();
+            else if (state.currentScreen === 'madeni') main.innerHTML = renderMadeni();
+            else if (state.currentScreen === 'matumizi') main.innerHTML = renderMatumizi();
+            else if (state.currentScreen === 'stoo') main.innerHTML = renderStoo();
+            else if (state.currentScreen === 'ripoti') main.innerHTML = renderRipoti();
+            lucide.createIcons();
+        }
+
+        // Reusable Compact Toolbar Component
+        function renderToolbar(module) {
+            const canUndo = state.history[module].past.length > 0;
+            const canRedo = state.history[module].future.length > 0;
+            return `
+                <div class="flex items-center justify-between gap-1 py-2 overflow-x-auto no-scrollbar">
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="handleToolbarAction('${module}', 'edit')" class="flex items-center gap-1 text-[11px] font-medium text-slate-700 hover:text-slateDark py-1 px-1.5 rounded-lg active:bg-slate-200">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i><span>Hariri</span>
+                        </button>
+                        <button onclick="handleToolbarAction('${module}', 'delete')" class="flex items-center gap-1 text-[11px] font-medium text-slate-700 hover:text-red-600 py-1 px-1.5 rounded-lg active:bg-slate-200">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Futa</span>
+                        </button>
+                        <button onclick="handleToolbarAction('${module}', 'add')" class="flex items-center gap-1 text-[11px] font-medium text-slate-700 hover:text-brandGreen py-1 px-1.5 rounded-lg active:bg-slate-200">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Ongeza</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="performUndo('${module}')" class="flex items-center gap-1 text-[11px] font-medium ${canUndo ? 'text-slate-700' : 'text-slate-300'} py-1 px-1.5 rounded-lg">
+                            <i data-lucide="undo-2" class="w-3.5 h-3.5"></i><span>Undo</span>
+                        </button>
+                        <button onclick="performRedo('${module}')" class="flex items-center gap-1 text-[11px] font-medium ${canRedo ? 'text-slate-700' : 'text-slate-300'} py-1 px-1.5 rounded-lg">
+                            <i data-lucide="redo-2" class="w-3.5 h-3.5"></i><span>Redo</span>
+                        </button>
+                        <button onclick="handleToolbarAction('${module}', 'save')" class="flex items-center gap-1 text-[11px] font-medium text-brandGreen py-1 px-1.5 rounded-lg active:bg-green-50">
+                            <i data-lucide="save" class="w-3.5 h-3.5"></i><span>Hifadhi</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Toolbar Action Dispatcher
+        function handleToolbarAction(module, action) {
+            if (action === 'save') {
+                saveData();
+                showToast('Mabadiliko yamehifadhiwa!');
+                return;
+            }
+            if (module === 'stoo') {
+                if (action === 'add') openProductModal(null);
+                else if (action === 'edit') {
+                    const id = state.selectedId.stoo;
+                    if (!id) return showToast('Chagua bidhaa kwanza kwa kuigusa', 'info');
+                    openProductModal(id);
+                } else if (action === 'delete') {
+                    const id = state.selectedId.stoo;
+                    if (!id) return showToast('Chagua bidhaa kwanza kwa kuigusa', 'info');
+                    confirmDeleteModal('Futa Bidhaa', 'Una uhakika unataka kufuta bidhaa hii kwenye stoo?', () => {
+                        pushHistory('stoo');
+                        state.data.products = state.data.products.filter(p => p.id !== id);
+                        state.selectedId.stoo = null;
+                        saveData();
+                        renderCurrentScreen();
+                        showToast('Bidhaa imefutwa');
+                    });
+                }
+            } else if (module === 'madeni') {
+                if (action === 'add') openDebtModal(null);
+                else if (action === 'edit') {
+                    const id = state.selectedId.madeni;
+                    if (!id) return showToast('Chagua deni kwanza kwa kuligusa', 'info');
+                    openDebtModal(id);
+                } else if (action === 'delete') {
+                    const id = state.selectedId.madeni;
+                    if (!id) return showToast('Chagua deni kwanza kwa kuligusa', 'info');
+                    confirmDeleteModal('Futa Deni', 'Una uhakika unataka kufuta rekodi hii ya deni?', () => {
+                        pushHistory('madeni');
+                        state.data.debts = state.data.debts.filter(d => d.id !== id);
+                        state.selectedId.madeni = null;
+                        saveData();
+                        renderCurrentScreen();
+                        showToast('Deni limefutwa');
+                    });
+                }
+            } else if (module === 'matumizi') {
+                if (action === 'add') openExpenseModal(null);
+                else if (action === 'edit') {
+                    const id = state.selectedId.matumizi;
+                    if (!id) return showToast('Chagua matumizi kwanza kwa kuyagusa', 'info');
+                    openExpenseModal(id);
+                } else if (action === 'delete') {
+                    const id = state.selectedId.matumizi;
+                    if (!id) return showToast('Chagua matumizi kwanza kwa kuyagusa', 'info');
+                    confirmDeleteModal('Futa Matumizi', 'Una uhakika unataka kufuta rekodi hii ya matumizi?', () => {
+                        pushHistory('matumizi');
+                        state.data.expenses = state.data.expenses.filter(e => e.id !== id);
+                        state.selectedId.matumizi = null;
+                        saveData();
+                        renderCurrentScreen();
+                        showToast('Matumizi yamefutwa');
+                    });
+                }
+            } else if (module === 'uza') {
+                if (action === 'add') openProductModal(null);
+                else if (action === 'edit') {
+                    const id = state.selectedId.uza;
+                    if (!id) return showToast('Chagua bidhaa kwanza', 'info');
+                    openProductModal(id);
+                } else if (action === 'delete') {
+                    const id = state.selectedId.uza;
+                    if (!id || !state.posDraft[id]) {
+                        pushHistory('uza');
+                        state.posDraft = {};
+                        renderCurrentScreen();
+                        showToast('Idadi zote zimefutwa');
+                    } else {
+                        pushHistory('uza');
+                        delete state.posDraft[id];
+                        renderCurrentScreen();
+                        showToast('Bidhaa imeondolewa kwenye mauzo');
+                    }
+                }
+            }
+        }
+
+        // ==========================================
+        // SCREEN 1: NYUMBANI (HOME)
+        // ==========================================
+        function renderHome() {
+            const todayISO = getTodayISO();
+            const todaySales = state.data.sales.filter(s => s.dateISO === todayISO);
+            const totalSalesToday = todaySales.reduce((acc, s) => acc + (s.totalAmount || 0), 0);
+            const totalCogsToday = todaySales.reduce((acc, s) => acc + (s.totalCogs || 0), 0);
+            const totalItemsSoldToday = todaySales.reduce((acc, s) => acc + s.items.reduce((a, i) => a + i.qty, 0), 0);
+
+            const todayExpenses = state.data.expenses.filter(e => e.dateISO === todayISO);
+            const totalExpensesToday = todayExpenses.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+
+            const totalUnpaidDebts = state.data.debts.reduce((acc, d) => {
+                const rem = (Number(d.totalAmount) || 0) - (Number(d.paidAmount) || 0);
+                return acc + Math.max(0, rem);
+            }, 0);
+
+            const estimatedProfit = totalSalesToday - totalCogsToday - totalExpensesToday;
+
+            return `
+                <div class="mb-4">
+                    <h2 class="text-xl font-extrabold tracking-tight text-slateDark">MWENENDO WA BIASHARA</h2>
+                    <p class="text-sm text-slate-500 mt-0.5">Mauzo (${getTodayFormatted()})</p>
+                </div>
+
+                <!-- 2x2 Flat Metric Cards -->
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <!-- Matumizi ya leo -->
+                    <div class="bg-slate-100/80 border border-slate-200 rounded-2xl p-3.5">
+                        <div class="text-slate-600 mb-2">
+                            <i data-lucide="tag" class="w-4 h-4"></i>
+                        </div>
+                        <p class="text-xs text-slate-600 font-medium">Matumizi ya leo</p>
+                        <p class="text-lg font-extrabold text-slateDark mt-0.5">Tsh ${formatTsh(totalExpensesToday)}</p>
+                    </div>
+
+                    <!-- Mauzo ya leo -->
+                    <div class="bg-green-50/90 border border-green-200 rounded-2xl p-3.5">
+                        <div class="text-brandGreen mb-2">
+                            <i data-lucide="trending-up" class="w-4 h-4"></i>
+                        </div>
+                        <p class="text-xs text-green-800 font-medium">Mauzo ya leo</p>
+                        <p class="text-lg font-extrabold text-brandGreen mt-0.5">Tsh ${formatTsh(totalSalesToday)}</p>
+                    </div>
+
+                    <!-- Deni -->
+                    <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5">
+                        <div class="text-amber-700 mb-2">
+                            <i data-lucide="credit-card" class="w-4 h-4"></i>
+                        </div>
+                        <p class="text-xs text-amber-800 font-medium">Deni</p>
+                        <p class="text-lg font-extrabold text-amber-700 mt-0.5">Tsh ${formatTsh(totalUnpaidDebts)}</p>
+                    </div>
+
+                    <!-- Faida ya makadirio -->
+                    <div class="bg-blue-50/90 border border-blue-200 rounded-2xl p-3.5">
+                        <div class="text-blue-700 mb-2">
+                            <i data-lucide="coins" class="w-4 h-4"></i>
+                        </div>
+                        <p class="text-xs text-blue-800 font-medium">Faida ya makadirio</p>
+                        <p class="text-lg font-extrabold ${estimatedProfit >= 0 ? 'text-blue-700' : 'text-red-600'} mt-0.5">Tsh ${formatTsh(estimatedProfit)}</p>
+                    </div>
+                </div>
+
+                <p class="text-[10px] text-slate-400 mb-4 px-1">
+                    * Faida ya makadirio = Mauzo ya leo − Gharama ya bidhaa zilizouzwa − Matumizi ya leo.
+                </p>
+
+                <!-- Muhtasari wa Leo -->
+                <div class="flat-card rounded-2xl p-4">
+                    <h3 class="text-sm font-bold text-slateDark mb-1">Muhtasari wa Leo</h3>
+                    ${todaySales.length === 0
+                        ? `<p class="text-xs text-slate-500">Hakuna mauzo bado</p>`
+                        : `<div class="space-y-1.5 mt-2">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-500">Idadi ya miamala ya mauzo:</span>
+                                <span class="font-semibold text-slateDark">${todaySales.length}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-500">Jumla ya bidhaa zilizouzwa:</span>
+                                <span class="font-semibold text-slateDark">${totalItemsSoldToday}</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-slate-500">Rekodi za matumizi leo:</span>
+                                <span class="font-semibold text-slateDark">${todayExpenses.length}</span>
+                            </div>
+                           </div>`
+                    }
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // SCREEN 2: UZA (POS SALES)
+        // ==========================================
+        function renderUza() {
+            const q = state.search.uza.trim().toLowerCase();
+            // Dynamic sorting: recently sold items automatically move to the top
+            const sortedProducts = [...state.data.products].sort((a, b) => (b.lastSoldAt || 0) - (a.lastSoldAt || 0));
+            const filtered = sortedProducts.filter(p => p.name.toLowerCase().includes(q));
+
+            let grandTotal = 0;
+            let totalItemsSelected = 0;
+
+            const rowsHtml = filtered.map((p, idx) => {
+                const draft = state.posDraft[p.id] || { qty: 0, discount: 0 };
+                const qty = Math.min(draft.qty, p.stock);
+                const discount = Number(draft.discount) || 0;
+                const lineTotal = Math.max(0, (p.sellPrice * qty) - discount);
+                if (qty > 0) {
+                    grandTotal += lineTotal;
+                    totalItemsSelected += 1;
+                }
+                const isSelected = state.selectedId.uza === p.id;
+                return `
+                    <tr onclick="selectRow('uza', '${p.id}')" class="border-b border-slate-100 last:border-b-0 ${isSelected ? 'bg-green-50/60' : 'bg-white'}">
+                        <td class="py-2.5 pl-2 pr-1 text-[11px] text-slate-500 align-top">${idx + 1}</td>
+                        <td class="py-2.5 px-1 align-top">
+                            <div class="text-xs font-semibold text-slateDark leading-tight">${p.name}</div>
+                            <span class="inline-block mt-1 text-[9px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">
+                                Stoo: ${p.stock} ${p.unit}
+                            </span>
+                        </td>
+                        <td class="py-2.5 px-1 align-top">
+                            <div class="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white w-[74px] mx-auto">
+                                <button onclick="event.stopPropagation(); changePosQty('${p.id}', -1)" class="w-5 h-7 flex items-center justify-center text-slate-600 hover:bg-slate-100 text-xs font-bold">-</button>
+                                <input type="number" min="0" max="${p.stock}" value="${qty}"
+                                    onclick="event.stopPropagation()"
+                                    onchange="setPosQty('${p.id}', this.value)"
+                                    class="w-6 h-7 text-center text-[11px] font-semibold text-slateDark focus:outline-none">
+                                <button onclick="event.stopPropagation(); changePosQty('${p.id}', 1)" class="w-5 h-7 flex items-center justify-center text-slate-600 hover:bg-slate-100 text-xs font-bold">+</button>
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-1 text-[11px] text-slate-700 text-right align-top tabular-nums">${formatTsh(p.sellPrice)}</td>
+                        <td class="py-2.5 px-1 align-top">
+                            <input type="number" min="0" value="${discount}"
+                                onclick="event.stopPropagation()"
+                                onchange="setPosDiscount('${p.id}', this.value)"
+                                class="w-12 h-7 text-right text-[11px] text-slateDark border border-slate-200 rounded-md px-1 focus:outline-none focus:border-brandGreen">
+                        </td>
+                        <td class="py-2.5 pl-1 pr-2 text-[11px] font-semibold text-slateDark text-right align-top tabular-nums">${formatTsh(lineTotal)}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            return `
+                <div class="mb-3">
+                    <h2 class="text-xl font-extrabold tracking-tight text-slateDark">UZA BIDHAA</h2>
+                    <p class="text-sm text-slate-500 mt-0.5">Mauzo (${getTodayFormatted()})</p>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="relative mb-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" placeholder="Tafuta bidhaa..." value="${state.search.uza}"
+                        oninput="state.search.uza = this.value; renderCurrentScreen(); restoreSearchFocus('uzaSearchInput')"
+                        id="uzaSearchInput"
+                        class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slateDark focus:outline-none focus:border-brandGreen">
+                </div>
+
+                ${renderToolbar('uza')}
+
+                <!-- Continuous Scrollable Product List -->
+                <div class="flat-card rounded-2xl overflow-hidden mb-3">
+                    <div class="px-3 py-2 bg-slate-50 border-b border-slate-200">
+                        <span class="text-[10px] font-bold tracking-wider text-slate-500 uppercase">ORODHA YA BIDHAA</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 bg-white text-[10px] font-semibold text-slate-500">
+                                    <th class="py-2 pl-2 pr-1">No.</th>
+                                    <th class="py-2 px-1">Bidhaa</th>
+                                    <th class="py-2 px-1 text-center">Idadi</th>
+                                    <th class="py-2 px-1 text-right">Bei</th>
+                                    <th class="py-2 px-1 text-right">Punguzo</th>
+                                    <th class="py-2 pl-1 pr-2 text-right">Jumla</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHtml || `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">Hakuna bidhaa iliyopatikana</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sticky Summary Bar inside Uza -->
+                <div class="flat-card rounded-2xl p-3.5 mb-2">
+                    <div class="flex items-center justify-between text-xs mb-2.5">
+                        <span class="text-slate-500">Jumla ya Bidhaa: <strong class="text-slateDark">${totalItemsSelected}</strong></span>
+                        <span class="text-slate-700 font-semibold">Jumla Kuu: <strong class="text-slateDark text-sm">Tsh ${formatTsh(grandTotal)}</strong></span>
+                    </div>
+                    <button onclick="completeSale()" class="w-full bg-brandGreen hover:bg-green-700 active:scale-[0.99] transition-all text-white font-bold text-sm py-3 rounded-xl">
+                        Kamilisha Mauzo
+                    </button>
+                </div>
+            `;
+        }
+
+        function restoreSearchFocus(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.focus();
+                const len = el.value.length;
+                el.setSelectionRange(len, len);
+            }
+        }
+
+        function selectRow(module, id) {
+            state.selectedId[module] = (state.selectedId[module] === id) ? null : id;
+            renderCurrentScreen();
+        }
+
+        function changePosQty(productId, delta) {
+            const p = state.data.products.find(x => x.id === productId);
+            if (!p) return;
+            const current = (state.posDraft[productId] && state.posDraft[productId].qty) || 0;
+            const next = current + delta;
+            if (next < 0) return;
+            if (next > p.stock) {
+                showToast(`Stoo imebaki ${p.stock} ${p.unit} tu!`, 'error');
+                return;
+            }
+            pushHistory('uza');
+            if (!state.posDraft[productId]) state.posDraft[productId] = { qty: 0, discount: 0 };
+            state.posDraft[productId].qty = next;
+            renderCurrentScreen();
+        }
+
+        function setPosQty(productId, val) {
+            const p = state.data.products.find(x => x.id === productId);
+            if (!p) return;
+            let next = parseInt(val, 10) || 0;
+            if (next < 0) next = 0;
+            if (next > p.stock) {
+                next = p.stock;
+                showToast(`Stoo imebaki ${p.stock} ${p.unit} tu!`, 'error');
+            }
+            pushHistory('uza');
+            if (!state.posDraft[productId]) state.posDraft[productId] = { qty: 0, discount: 0 };
+            state.posDraft[productId].qty = next;
+            renderCurrentScreen();
+        }
+
+        function setPosDiscount(productId, val) {
+            let d = parseFloat(val) || 0;
+            if (d < 0) d = 0;
+            pushHistory('uza');
+            if (!state.posDraft[productId]) state.posDraft[productId] = { qty: 0, discount: 0 };
+            state.posDraft[productId].discount = d;
+            renderCurrentScreen();
+        }
+
+        function completeSale() {
+            const now = Date.now();
+            const itemsToSell = [];
+            let totalAmount = 0;
+            let totalCogs = 0;
+
+            for (const p of state.data.products) {
+                const draft = state.posDraft[p.id];
+                if (draft && draft.qty > 0) {
+                    const qty = Math.min(draft.qty, p.stock);
+                    const discount = Number(draft.discount) || 0;
+                    const lineTotal = Math.max(0, (p.sellPrice * qty) - discount);
+                    const lineCogs = p.buyPrice * qty;
+                    itemsToSell.push({
+                        productId: p.id,
+                        name: p.name,
+                        qty,
+                        buyPrice: p.buyPrice,
+                        sellPrice: p.sellPrice,
+                        discount,
+                        total: lineTotal
+                    });
+                    totalAmount += lineTotal;
+                    totalCogs += lineCogs;
+                }
+            }
+
+            if (itemsToSell.length === 0) {
+                showToast('Chagua angalau bidhaa moja ya kuuza', 'info');
+                return;
+            }
+
+            // Deduct from stock & update lastSoldAt
+            itemsToSell.forEach(item => {
+                const prod = state.data.products.find(x => x.id === item.productId);
+                if (prod) {
+                    prod.stock = Math.max(0, prod.stock - item.qty);
+                    prod.lastSoldAt = now;
+                }
+            });
+
+            // Save sale record
+            state.data.sales.push({
+                id: genId('sale'),
+                dateISO: getTodayISO(),
+                timestamp: now,
+                items: itemsToSell,
+                totalAmount,
+                totalCogs
+            });
+
+            state.posDraft = {};
+            state.history.uza = { past: [], future: [] };
+            saveData();
+            renderCurrentScreen();
+            showToast(`Mauzo ya Tsh ${formatTsh(totalAmount)} yamekamilika!`);
+        }
+
+        // ==========================================
+        // SCREEN 3: MADENI (DEBTS)
+        // ==========================================
+        function renderMadeni() {
+            const q = state.search.madeni.trim().toLowerCase();
+            const filtered = state.data.debts.filter(d =>
+                d.customerName.toLowerCase().includes(q) || (d.description || '').toLowerCase().includes(q)
+            );
+
+            const totalRemaining = state.data.debts.reduce((acc, d) => {
+                return acc + Math.max(0, (Number(d.totalAmount) || 0) - (Number(d.paidAmount) || 0));
+            }, 0);
+
+            const rowsHtml = filtered.map((d, idx) => {
+                const rem = Math.max(0, (Number(d.totalAmount) || 0) - (Number(d.paidAmount) || 0));
+                const isSelected = state.selectedId.madeni === d.id;
+                return `
+                    <tr onclick="selectRow('madeni', '${d.id}')" class="border-b border-slate-100 last:border-b-0 ${isSelected ? 'bg-green-50/70' : 'bg-white'}">
+                        <td class="py-2.5 pl-2 pr-1 text-[11px] text-slate-500">${idx + 1}</td>
+                        <td class="py-2.5 px-1 text-xs font-semibold text-slateDark">${d.customerName}</td>
+                        <td class="py-2.5 px-1 text-[11px] text-slate-600">${d.description || '-'}</td>
+                        <td class="py-2.5 px-1 text-[11px] text-slate-700 text-right tabular-nums">${formatTsh(d.totalAmount)}</td>
+                        <td class="py-2.5 px-1 text-[11px] text-brandGreen text-right tabular-nums">${formatTsh(d.paidAmount)}</td>
+                        <td class="py-2.5 pl-1 pr-2 text-[11px] font-bold ${rem > 0 ? 'text-amber-700' : 'text-slate-400'} text-right tabular-nums">${formatTsh(rem)}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            return `
+                <div class="mb-3">
+                    <h2 class="text-xl font-extrabold tracking-tight text-slateDark">MADENI</h2>
+                    <p class="text-sm text-slate-500 mt-0.5">Madeni (${getTodayFormatted()})</p>
+                </div>
+
+                <div class="relative mb-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" placeholder="Tafuta mteja au deni..." value="${state.search.madeni}"
+                        oninput="state.search.madeni = this.value; renderCurrentScreen(); restoreSearchFocus('madeniSearchInput')"
+                        id="madeniSearchInput"
+                        class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slateDark focus:outline-none focus:border-brandGreen">
+                </div>
+
+                ${renderToolbar('madeni')}
+
+                <div class="flat-card rounded-2xl overflow-hidden mb-3">
+                    <div class="px-3 py-2 bg-slate-50 border-b border-slate-200">
+                        <span class="text-[10px] font-bold tracking-wider text-slate-500 uppercase">ORODHA YA MADENI</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 bg-white text-[10px] font-semibold text-slate-500">
+                                    <th class="py-2 pl-2 pr-1">No.</th>
+                                    <th class="py-2 px-1">Jina</th>
+                                    <th class="py-2 px-1">Maelezo</th>
+                                    <th class="py-2 px-1 text-right">Kiasi</th>
+                                    <th class="py-2 px-1 text-right">Rejesho</th>
+                                    <th class="py-2 pl-1 pr-2 text-right">Deni lililobaki</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHtml || `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">Hakuna madeni yaliyorekodiwa</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="flat-card rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between text-xs mb-2.5">
+                        <span class="text-slate-600 font-medium">Jumla ya Madeni:</span>
+                        <span class="text-sm font-extrabold text-slateDark">Tsh ${formatTsh(totalRemaining)}</span>
+                    </div>
+                    <button onclick="openRepaymentAction()" class="w-full bg-brandGreen hover:bg-green-700 text-white font-bold text-sm py-3 rounded-xl">
+                        Rekodi Rejesho
+                    </button>
+                </div>
+            `;
+        }
+
+        function openRepaymentAction() {
+            const id = state.selectedId.madeni;
+            if (!id) {
+                openDebtModal(null);
+                return;
+            }
+            const debt = state.data.debts.find(d => d.id === id);
+            if (!debt) return;
+            const rem = Math.max(0, debt.totalAmount - debt.paidAmount);
+            openModal(`
+                <h3 class="text-base font-bold text-slateDark mb-1">Rekodi Rejesho</h3>
+                <p class="text-xs text-slate-500 mb-4">${debt.customerName} — Imebaki Tsh ${formatTsh(rem)}</p>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Kiasi cha rejesho (Tsh)</label>
+                <input id="repayAmountInput" type="number" min="1" max="${rem}" placeholder="Mfano: 5000"
+                    class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm mb-4 focus:outline-none focus:border-brandGreen">
+                <div class="flex gap-2">
+                    <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Ghairi</button>
+                    <button onclick="submitRepayment('${debt.id}')" class="flex-1 py-2.5 rounded-xl bg-brandGreen text-white text-xs font-semibold">Hifadhi</button>
+                </div>
+            `);
+        }
+
+        function submitRepayment(id) {
+            const amt = parseFloat(document.getElementById('repayAmountInput').value) || 0;
+            if (amt <= 0) return showToast('Weka kiasi sahihi', 'error');
+            const debt = state.data.debts.find(d => d.id === id);
+            if (!debt) return;
+            pushHistory('madeni');
+            debt.paidAmount = Math.min(debt.totalAmount, (Number(debt.paidAmount) || 0) + amt);
+            saveData();
+            closeModal();
+            renderCurrentScreen();
+            showToast('Rejesho limehifadhiwa!');
+        }
+
+        // ==========================================
+        // SCREEN 4: MATUMIZI (EXPENSES)
+        // ==========================================
+        function renderMatumizi() {
+            const q = state.search.matumizi.trim().toLowerCase();
+            const filtered = state.data.expenses.filter(e =>
+                (e.category || '').toLowerCase().includes(q) || (e.description || '').toLowerCase().includes(q)
+            );
+            const totalExpenses = state.data.expenses.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+
+            const rowsHtml = filtered.map((e, idx) => {
+                const isSelected = state.selectedId.matumizi === e.id;
+                return `
+                    <tr onclick="selectRow('matumizi', '${e.id}')" class="border-b border-slate-100 last:border-b-0 ${isSelected ? 'bg-green-50/70' : 'bg-white'}">
+                        <td class="py-2.5 pl-2 pr-1 text-[11px] text-slate-500">${idx + 1}</td>
+                        <td class="py-2.5 px-1 text-xs font-semibold text-slateDark">${e.category}</td>
+                        <td class="py-2.5 px-1 text-[11px] text-slate-600">${e.description || '-'}</td>
+                        <td class="py-2.5 px-1 text-[11px] text-slate-600">${e.source || 'Taslimu'}</td>
+                        <td class="py-2.5 pl-1 pr-2 text-[11px] font-bold text-slateDark text-right tabular-nums">${formatTsh(e.amount)}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            return `
+                <div class="mb-3">
+                    <h2 class="text-xl font-extrabold tracking-tight text-slateDark">MATUMIZI</h2>
+                    <p class="text-sm text-slate-500 mt-0.5">Matumizi (${getTodayFormatted()})</p>
+                </div>
+
+                <div class="relative mb-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" placeholder="Tafuta matumizi..." value="${state.search.matumizi}"
+                        oninput="state.search.matumizi = this.value; renderCurrentScreen(); restoreSearchFocus('matumiziSearchInput')"
+                        id="matumiziSearchInput"
+                        class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slateDark focus:outline-none focus:border-brandGreen">
+                </div>
+
+                ${renderToolbar('matumizi')}
+
+                <div class="flat-card rounded-2xl overflow-hidden mb-3">
+                    <div class="px-3 py-2 bg-slate-50 border-b border-slate-200">
+                        <span class="text-[10px] font-bold tracking-wider text-slate-500 uppercase">ORODHA YA MATUMIZI</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 bg-white text-[10px] font-semibold text-slate-500">
+                                    <th class="py-2 pl-2 pr-1">No.</th>
+                                    <th class="py-2 px-1">Aina ya matumizi</th>
+                                    <th class="py-2 px-1">Maelezo</th>
+                                    <th class="py-2 px-1">Chanzo</th>
+                                    <th class="py-2 pl-1 pr-2 text-right">Kiasi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHtml || `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">Hakuna matumizi yaliyorekodiwa</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="flat-card rounded-2xl p-3.5 flex items-center justify-between">
+                    <span class="text-xs font-medium text-slate-600">Jumla ya Matumizi:</span>
+                    <span class="text-sm font-extrabold text-slateDark">Tsh ${formatTsh(totalExpenses)}</span>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // SCREEN 5: STOO / BIDHAA (INVENTORY)
+        // ==========================================
+        function renderStoo() {
+            const q = state.search.stoo.trim().toLowerCase();
+            const filtered = state.data.products.filter(p => p.name.toLowerCase().includes(q));
+
+            const totalTypes = state.data.products.length;
+            const totalBuyValue = state.data.products.reduce((acc, p) => acc + (p.stock * p.buyPrice), 0);
+            const totalSellValue = state.data.products.reduce((acc, p) => acc + (p.stock * p.sellPrice), 0);
+
+            const rowsHtml = filtered.map((p, idx) => {
+                const isSelected = state.selectedId.stoo === p.id;
+                return `
+                    <tr onclick="selectRow('stoo', '${p.id}')" class="border-b border-slate-100 last:border-b-0 ${isSelected ? 'bg-green-50/70' : 'bg-white'}">
+                        <td class="py-2.5 pl-2 pr-1 text-[11px] text-slate-500">${idx + 1}</td>
+                        <td class="py-2.5 px-1 text-xs font-semibold text-slateDark">${p.name}</td>
+                        <td class="py-2.5 px-1 text-[11px] text-slate-600">${p.unit}</td>
+                        <td class="py-2.5 px-1 text-[11px] font-semibold text-slateDark text-right tabular-nums">${p.stock}</td>
+                        <td class="py-2.5 px-1 text-[11px] text-slate-600 text-right tabular-nums">${formatTsh(p.buyPrice)}</td>
+                        <td class="py-2.5 pl-1 pr-2 text-[11px] font-semibold text-slateDark text-right tabular-nums">${formatTsh(p.sellPrice)}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            return `
+                <div class="mb-3">
+                    <h2 class="text-xl font-extrabold tracking-tight text-slateDark">STOO / BIDHAA</h2>
+                    <p class="text-sm text-slate-500 mt-0.5">Stoo (${getTodayFormatted()})</p>
+                </div>
+
+                <div class="relative mb-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" placeholder="Tafuta bidhaa katika stoo..." value="${state.search.stoo}"
+                        oninput="state.search.stoo = this.value; renderCurrentScreen(); restoreSearchFocus('stooSearchInput')"
+                        id="stooSearchInput"
+                        class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slateDark focus:outline-none focus:border-brandGreen">
+                </div>
+
+                ${renderToolbar('stoo')}
+
+                <div class="flat-card rounded-2xl overflow-hidden mb-3">
+                    <div class="px-3 py-2 bg-slate-50 border-b border-slate-200">
+                        <span class="text-[10px] font-bold tracking-wider text-slate-500 uppercase">ORODHA YA BIDHAA</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 bg-white text-[10px] font-semibold text-slate-500">
+                                    <th class="py-2 pl-2 pr-1">No.</th>
+                                    <th class="py-2 px-1">Bidhaa</th>
+                                    <th class="py-2 px-1">Kipimo</th>
+                                    <th class="py-2 px-1 text-right">Idadi stoo</th>
+                                    <th class="py-2 px-1 text-right">Bei ya kununua</th>
+                                    <th class="py-2 pl-1 pr-2 text-right">Bei ya kuuza</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHtml || `<tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">Hakuna bidhaa katika stoo</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Summary Bar with BOTH Buy & Sell Value -->
+                <div class="flat-card rounded-2xl p-3.5 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-600">Aina za Bidhaa:</span>
+                        <span class="font-bold text-slateDark">${totalTypes}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-600">Thamani ya Stoo (bei ya kununua):</span>
+                        <span class="font-extrabold text-slateDark">Tsh ${formatTsh(totalBuyValue)}</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-100">
+                        <span class="text-slate-600">Makadirio ya mauzo ya stoo (bei ya kuuza):</span>
+                        <span class="font-extrabold text-brandGreen">Tsh ${formatTsh(totalSellValue)}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // SCREEN 6: RIPOTI (REPORTS)
+        // ==========================================
+        function isWithinPeriod(dateISO, period) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const target = new Date(dateISO + 'T00:00:00');
+            const diffDays = (today - target) / (1000 * 60 * 60 * 24);
+            if (period === 'siku') return diffDays >= 0 && diffDays < 1;
+            if (period === 'wiki') return diffDays >= 0 && diffDays < 7;
+            if (period === 'mwezi') return diffDays >= 0 && diffDays < 30;
+            return true;
+        }
+
+        function renderRipoti() {
+            const p = state.reportFilter;
+            const totalTypes = state.data.products.length;
+            const totalBuyValue = state.data.products.reduce((acc, x) => acc + (x.stock * x.buyPrice), 0);
+            const totalSellValue = state.data.products.reduce((acc, x) => acc + (x.stock * x.sellPrice), 0);
+
+            const sales = state.data.sales.filter(s => isWithinPeriod(s.dateISO, p));
+            const totalSales = sales.reduce((acc, s) => acc + (s.totalAmount || 0), 0);
+            const totalCogs = sales.reduce((acc, s) => acc + (s.totalCogs || 0), 0);
+
+            const expenses = state.data.expenses.filter(e => isWithinPeriod(e.dateISO, p));
+            const totalExpenses = expenses.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+
+            const totalDebts = state.data.debts.reduce((acc, d) => acc + Math.max(0, (Number(d.totalAmount) || 0) - (Number(d.paidAmount) || 0)), 0);
+            const profit = totalSales - totalCogs - totalExpenses;
+
+            const pillClass = (key) => state.reportFilter === key
+                ? 'bg-brandGreenLight text-brandGreen border-green-200 font-bold'
+                : 'bg-white text-slate-600 border-slate-200 font-medium';
+
+            return `
+                <div class="mb-3">
+                    <h2 class="text-xl font-extrabold tracking-tight text-slateDark">RIPOTI</h2>
+                    <p class="text-sm text-slate-500 mt-0.5">Ripoti (${getTodayFormatted()})</p>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex items-center gap-2 mb-4">
+                    <button onclick="state.reportFilter='siku'; renderCurrentScreen()" class="px-4 py-1.5 rounded-full text-xs border transition-colors ${pillClass('siku')}">Siku</button>
+                    <button onclick="state.reportFilter='wiki'; renderCurrentScreen()" class="px-4 py-1.5 rounded-full text-xs border transition-colors ${pillClass('wiki')}">Wiki</button>
+                    <button onclick="state.reportFilter='mwezi'; renderCurrentScreen()" class="px-4 py-1.5 rounded-full text-xs border transition-colors ${pillClass('mwezi')}">Mwezi</button>
+                </div>
+
+                <!-- Report Card -->
+                <div class="flat-card rounded-2xl p-4 space-y-4 mb-4">
+                    <div>
+                        <h3 class="text-xs font-bold text-slateDark mb-1">Muhtasari wa Stoo</h3>
+                        <p class="text-xs text-slate-500">Bidhaa zilizoingizwa: <strong class="text-slateDark">Aina ${totalTypes}</strong></p>
+                        <p class="text-xs text-slate-500 mt-1">Thamani ya stoo (bei ya kununua):</p>
+                        <p class="text-sm font-extrabold text-slateDark">Tsh ${formatTsh(totalBuyValue)}</p>
+                        <p class="text-xs text-slate-500 mt-1.5">Makadirio ya mauzo ya stoo (bei ya kuuza):</p>
+                        <p class="text-sm font-extrabold text-slateDark">Tsh ${formatTsh(totalSellValue)}</p>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-3">
+                        <h3 class="text-xs font-bold text-slateDark mb-0.5">Matumizi</h3>
+                        <p class="text-xs text-slate-600">Matumizi yaliyofanyika: <strong class="text-slateDark">Tsh ${formatTsh(totalExpenses)}</strong></p>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-3">
+                        <h3 class="text-xs font-bold text-slateDark mb-0.5">Madeni</h3>
+                        <p class="text-xs text-slate-600">Kudai: <strong class="text-slateDark">Tsh ${formatTsh(totalDebts)}</strong> | Kudaiwa: <strong class="text-slateDark">Tsh 0</strong></p>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-3">
+                        <h3 class="text-xs font-bold text-slateDark mb-0.5">Mauzo</h3>
+                        <p class="text-xs text-slate-600">Jumla ya Mauzo: <strong class="text-slateDark">Tsh ${formatTsh(totalSales)}</strong></p>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-3">
+                        <h3 class="text-xs font-bold text-slateDark mb-0.5">Faida</h3>
+                        <p class="text-sm font-extrabold ${profit >= 0 ? 'text-brandGreen' : 'text-red-600'}">Faida iliyopatikana: Tsh ${formatTsh(profit)}</p>
+                    </div>
+                </div>
+
+                <!-- JSON Backup Export Button -->
+                <button onclick="exportBackup()" class="w-full flat-card rounded-xl py-3 px-4 flex items-center justify-center gap-2 text-xs font-semibold text-slateDark hover:bg-slate-50">
+                    <i data-lucide="download" class="w-4 h-4 text-brandGreen"></i>
+                    <span>Pakua Nakala ya Data (JSON Backup)</span>
+                </button>
+            `;
+        }
+
+        function exportBackup() {
+            try {
+                const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `dony-g-shop-backup-${getTodayISO()}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Nakala ya data imepakuliwa!');
+            } catch (err) {
+                showToast('Imeshindwa kupakua backup', 'error');
+            }
+        }
+
+        // ==========================================
+        // MODALS (PROFILE, PRODUCT, DEBT, EXPENSE)
+        // ==========================================
+        function openModal(html) {
+            document.getElementById('modalContent').innerHTML = html;
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        function confirmDeleteModal(title, message, onConfirm) {
+            window._pendingConfirm = onConfirm;
+            openModal(`
+                <h3 class="text-base font-bold text-slateDark mb-1">${title}</h3>
+                <p class="text-xs text-slate-600 mb-5">${message}</p>
+                <div class="flex gap-2">
+                    <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Ghairi</button>
+                    <button onclick="closeModal(); window._pendingConfirm();" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-xs font-semibold">Futa</button>
+                </div>
+            `);
+        }
+
+        // Profile Modal
+        function openProfileModal() {
+            openModal(`
+                <h3 class="text-base font-bold text-slateDark mb-3">Hariri Wasifu wa Duka</h3>
+                <label class="block text-xs font-medium text-slate-700 mb-1">Jina la Duka</label>
+                <input id="inputShopName" type="text" value="${state.data.profile.shopName}"
+                    class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm mb-3 focus:outline-none focus:border-brandGreen">
+                <label class="block text-xs font-medium text-slate-700 mb-1">Jina la Mmiliki / Mwendeshaji</label>
+                <input id="inputOwnerName" type="text" value="${state.data.profile.ownerName}"
+                    class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm mb-4 focus:outline-none focus:border-brandGreen">
+                <div class="flex gap-2">
+                    <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Ghairi</button>
+                    <button onclick="saveProfile()" class="flex-1 py-2.5 rounded-xl bg-brandGreen text-white text-xs font-semibold">Hifadhi</button>
+                </div>
+            `);
+        }
+
+        function saveProfile() {
+            const shopName = document.getElementById('inputShopName').value.trim();
+            const ownerName = document.getElementById('inputOwnerName').value.trim();
+            if (!shopName) return showToast('Weka jina la duka', 'error');
+            state.data.profile.shopName = shopName;
+            state.data.profile.ownerName = ownerName || 'Mwenye Duka';
+            saveData();
+            updateHeader();
+            closeModal();
+            showToast('Wasifu umehifadhiwa!');
+        }
+
+        // Product Modal (Add/Edit Stoo)
+        function openProductModal(id) {
+            const p = id ? state.data.products.find(x => x.id === id) : null;
+            openModal(`
+                <h3 class="text-base font-bold text-slateDark mb-3">${p ? 'Hariri Bidhaa' : 'Ongeza Bidhaa Mpya'}</h3>
+                <div class="space-y-2.5 mb-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Jina la Bidhaa</label>
+                        <input id="prodName" type="text" value="${p ? p.name : ''}" placeholder="Mfano: Sukari"
+                            class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brandGreen">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Kipimo</label>
+                            <input id="prodUnit" type="text" value="${p ? p.unit : 'kg'}" placeholder="kg / lita / pkt"
+                                class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brandGreen">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Idadi Stoo</label>
+                            <input id="prodStock" type="number" min="0" value="${p ? p.stock : 0}"
+                                class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brandGreen">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Bei ya kununua</label>
+                            <input id="prodBuy" type="number" min="0" value="${p ? p.buyPrice : 0}"
+                                class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brandGreen">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Bei ya kuuza</label>
+                            <input id="prodSell" type="number" min="0" value="${p ? p.sellPrice : 0}"
+                                class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brandGreen">
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Ghairi</button>
+                    <button onclick="saveProduct('${id || ''}')" class="flex-1 py-2.5 rounded-xl bg-brandGreen text-white text-xs font-semibold">Hifadhi</button>
+                </div>
+            `);
+        }
+
+        function saveProduct(id) {
+            const name = document.getElementById('prodName').value.trim();
+            const unit = document.getElementById('prodUnit').value.trim() || 'pcs';
+            const stock = parseInt(document.getElementById('prodStock').value, 10) || 0;
+            const buyPrice = parseFloat(document.getElementById('prodBuy').value) || 0;
+            const sellPrice = parseFloat(document.getElementById('prodSell').value) || 0;
+            if (!name) return showToast('Weka jina la bidhaa', 'error');
+
+            pushHistory('stoo');
+            if (id) {
+                const p = state.data.products.find(x => x.id === id);
+                if (p) Object.assign(p, { name, unit, stock, buyPrice, sellPrice });
+            } else {
+                state.data.products.push({ id: genId('p'), name, unit, stock, buyPrice, sellPrice, lastSoldAt: 0 });
+            }
+            saveData();
+            closeModal();
+            renderCurrentScreen();
+            showToast(id ? 'Bidhaa imesasishwa!' : 'Bidhaa imeongezwa!');
+        }
+
+        // Debt Modal
+        function openDebtModal(id) {
+            const d = id ? state.data.debts.find(x => x.id === id) : null;
+            openModal(`
+                <h3 class="text-base font-bold text-slateDark mb-3">${d ? 'Hariri Deni' : 'Ongeza Deni Jipya'}</h3>
+                <div class="space-y-2.5 mb-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Jina la Mteja</label>
+                        <input id="debtName" type="text" value="${d ? d.customerName : ''}" placeholder="Mfano: Juma Ali"
+                            class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brandGreen">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Maelezo</label>
+                        <input id="debtDesc" type="text" value="${d ? d.description : ''}" placeholder="Mfano: Sukari na mafuta"
+                            class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brandGreen">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Kiasi (Tsh)</label>
+                            <input id="debtTotal" type="number" min="0" value="${d ? d.totalAmount : 0}"
+                                class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brandGreen">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Rejesho (Tsh)</label>
+                            <input id="debtPaid" type="number" min="0" value="${d ? d.paidAmount : 0}"
+                                class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brandGreen">
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Ghairi</button>
+                    <button onclick="saveDebt('${id || ''}')" class="flex-1 py-2.5 rounded-xl bg-brandGreen text-white text-xs font-semibold">Hifadhi</button>
+                </div>
+            `);
+        }
+
+        function saveDebt(id) {
+            const customerName = document.getElementById('debtName').value.trim();
+            const description = document.getElementById('debtDesc').value.trim();
+            const totalAmount = parseFloat(document.getElementById('debtTotal').value) || 0;
+            const paidAmount = parseFloat(document.getElementById('debtPaid').value) || 0;
+            if (!customerName) return showToast('Weka jina la mteja', 'error');
+
+            pushHistory('madeni');
+            if (id) {
+                const d = state.data.debts.find(x => x.id === id);
+                if (d) Object.assign(d, { customerName, description, totalAmount, paidAmount });
+            } else {
+                state.data.debts.push({
+                    id: genId('d'),
+                    customerName,
+                    description,
+                    totalAmount,
+                    paidAmount,
+                    dateISO: getTodayISO(),
+                    timestamp: Date.now()
+                });
+            }
+            saveData();
+            closeModal();
+            renderCurrentScreen();
+            showToast('Deni limehifadhiwa!');
+        }
+
+        // Expense Modal
+        function openExpenseModal(id) {
+            const e = id ? state.data.expenses.find(x => x.id === id) : null;
+            openModal(`
+                <h3 class="text-base font-bold text-slateDark mb-3">${e ? 'Hariri Matumizi' : 'Ongeza Matumizi'}</h3>
+                <div class="space-y-2.5 mb-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Aina ya matumizi</label>
+                        <input id="expCat" type="text" value="${e ? e.category : ''}" placeholder="Mfano: Umeme, Usafiri"
+                            class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brandGreen">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">Maelezo</label>
+                        <input id="expDesc" type="text" value="${e ? e.description : ''}" placeholder="Maelezo mafupi"
+                            class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brandGreen">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Chanzo</label>
+                            <input id="expSource" type="text" value="${e ? e.source : 'Taslimu'}" placeholder="Taslimu / Simu"
+                                class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brandGreen">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 mb-1">Kiasi (Tsh)</label>
+                            <input id="expAmt" type="number" min="0" value="${e ? e.amount : 0}"
+                                class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brandGreen">
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Ghairi</button>
+                    <button onclick="saveExpense('${id || ''}')" class="flex-1 py-2.5 rounded-xl bg-brandGreen text-white text-xs font-semibold">Hifadhi</button>
+                </div>
+            `);
+        }
+
+        function saveExpense(id) {
+            const category = document.getElementById('expCat').value.trim();
+            const description = document.getElementById('expDesc').value.trim();
+            const source = document.getElementById('expSource').value.trim() || 'Taslimu';
+            const amount = parseFloat(document.getElementById('expAmt').value) || 0;
+            if (!category || amount <= 0) return showToast('Jaza aina na kiasi sahihi', 'error');
+
+            pushHistory('matumizi');
+            if (id) {
+                const e = state.data.expenses.find(x => x.id === id);
+                if (e) Object.assign(e, { category, description, source, amount });
+            } else {
+                state.data.expenses.push({
+                    id: genId('e'),
+                    category,
+                    description,
+                    source,
+                    amount,
+                    dateISO: getTodayISO(),
+                    timestamp: Date.now()
+                });
+            }
+            saveData();
+            closeModal();
+            renderCurrentScreen();
+            showToast('Matumizi yamehifadhiwa!');
+        }
+
+        // Initialize App
+        window.onload = function () {
+            loadData();
+            updateHeader();
+            navigate('home');
+        };
+    </script>
+</body>
+</html>
