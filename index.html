@@ -1,0 +1,409 @@
+```html
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dony-G Shop - Usimamizi wa Duka</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slateBg: '#F8FAFC',
+                        slateDark: '#0F172A',
+                        brandGreen: '#16A34A',
+                        brandGreenLight: '#DCFCE7',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbars nicely while keeping scrollability */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Crisp flat card border */
+        .flat-card {
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+        }
+        /* Number input arrows removal */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col max-w-md mx-auto bg-slateBg border-x border-slate-200 relative shadow-none">
+
+    <!-- ========================================== -->
+    <!-- CONSISTENT TOP HEADER (ALL 6 SCREENS)      -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+        <button id="btnOpenProfile" onclick="openProfileModal()" class="flex items-center gap-3 text-left w-full focus:outline-none">
+            <div class="w-10 h-10 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+                <i data-lucide="user" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+                <h1 id="headerShopName" class="text-[15px] font-bold text-slateDark truncate leading-tight">Dony-G Shop</h1>
+                <p id="headerOwnerName" class="text-xs text-slate-500 truncate mt-0.5">Doni G - Mwenye Duka</p>
+            </div>
+            <div class="text-slate-400 shrink-0">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+            </div>
+        </button>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- MAIN SCROLLABLE CONTENT AREA               -->
+    <!-- ========================================== -->
+    <main id="appMain" class="flex-1 overflow-y-auto px-4 pt-4 pb-28 no-scrollbar">
+        <!-- Dynamic Screen Content Rendered Here -->
+    </main>
+
+    <!-- ========================================== -->
+    <!-- TOAST NOTIFICATION                         -->
+    <!-- ========================================== -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-200">
+        <div id="toastInner" class="bg-slateDark text-white text-xs font-medium px-4 py-2.5 rounded-xl flex items-center gap-2 border border-slate-700">
+            <i id="toastIcon" data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+            <span id="toastMessage">Imefanikiwa!</span>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CONSISTENT BOTTOM NAVIGATION (EXACTLY 6)   -->
+    <!-- ========================================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-white border-t border-slate-200 pb-safe">
+        <div class="grid grid-cols-6 gap-0.5 px-1 py-1.5">
+            <button onclick="navigate('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors">
+                <i data-lucide="home" class="w-4 h-4 mb-0.5"></i>
+                <span class="text-[10px] font-medium leading-tight">Nyumbani</span>
+            </button>
+            <button onclick="navigate('uza')" id="nav-uza" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors">
+                <i data-lucide="shopping-cart" class="w-4 h-4 mb-0.5"></i>
+                <span class="text-[10px] font-medium leading-tight">Uza</span>
+            </button>
+            <button onclick="navigate('madeni')" id="nav-madeni" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors">
+                <i data-lucide="receipt" class="w-4 h-4 mb-0.5"></i>
+                <span class="text-[10px] font-medium leading-tight">Madeni</span>
+            </button>
+            <button onclick="navigate('matumizi')" id="nav-matumizi" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors">
+                <i data-lucide="wallet" class="w-4 h-4 mb-0.5"></i>
+                <span class="text-[10px] font-medium leading-tight">Matumizi</span>
+            </button>
+            <button onclick="navigate('stoo')" id="nav-stoo" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors">
+                <i data-lucide="box" class="w-4 h-4 mb-0.5"></i>
+                <span class="text-[10px] font-medium leading-tight truncate max-w-full">Stoo/Bidhaa</span>
+            </button>
+            <button onclick="navigate('ripoti')" id="nav-ripoti" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors">
+                <i data-lucide="bar-chart-3" class="w-4 h-4 mb-0.5"></i>
+                <span class="text-[10px] font-medium leading-tight">Ripoti</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- UNIVERSAL MODAL BACKDROP                   -->
+    <!-- ========================================== -->
+    <div id="modalOverlay" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] hidden items-center justify-center p-4">
+        <div id="modalContent" class="bg-white border border-slate-200 rounded-2xl w-full max-w-sm p-5 max-h-[90vh] overflow-y-auto">
+            <!-- Modal content injected here -->
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- APPLICATION LOGIC                          -->
+    <!-- ========================================== -->
+    <script>
+        // Storage Key
+        const STORAGE_KEY = 'dony_g_shop_data_v1';
+
+        // Default Seed Data
+        const defaultData = {
+            profile: {
+                shopName: 'Dony-G Shop',
+                ownerName: 'Doni G - Mwenye Duka'
+            },
+            products: [
+                { id: 'p1', name: 'Sukari', unit: 'kg', stock: 200, buyPrice: 2500, sellPrice: 3000, lastSoldAt: 0 },
+                { id: 'p2', name: 'Mafuta ya kula', unit: 'lita', stock: 24, buyPrice: 4800, sellPrice: 5500, lastSoldAt: 0 },
+                { id: 'p3', name: 'Sabuni ya mche', unit: 'mche', stock: 40, buyPrice: 1200, sellPrice: 1500, lastSoldAt: 0 },
+                { id: 'p4', name: 'Chumvi', unit: 'pkt', stock: 120, buyPrice: 600, sellPrice: 800, lastSoldAt: 0 },
+                { id: 'p5', name: 'Ngano', unit: 'kg', stock: 85, buyPrice: 1800, sellPrice: 2200, lastSoldAt: 0 },
+                { id: 'p6', name: 'Mchele', unit: 'kg', stock: 150, buyPrice: 2000, sellPrice: 2400, lastSoldAt: 0 }
+            ],
+            sales: [], // { id, dateISO, timestamp, items: [{ productId, name, qty, buyPrice, sellPrice, discount, total }], totalAmount, totalCogs }
+            debts: [], // { id, customerName, description, totalAmount, paidAmount, dateISO, timestamp }
+            expenses: [] // { id, category, description, source, amount, dateISO, timestamp }
+        };
+
+        // App State
+        let state = {
+            data: null,
+            currentScreen: 'home',
+            reportFilter: 'siku', // 'siku' | 'wiki' | 'mwezi'
+            search: { uza: '', madeni: '', matumizi: '', stoo: '' },
+            // Selected row ID for Hariri / Futa toolbar actions
+            selectedId: { uza: null, madeni: null, matumizi: null, stoo: null },
+            // POS draft: map of productId -> { qty: number, discount: number }
+            posDraft: {},
+            // Undo / Redo Stacks
+            history: {
+                uza: { past: [], future: [] },
+                madeni: { past: [], future: [] },
+                matumizi: { past: [], future: [] },
+                stoo: { past: [], future: [] }
+            }
+        };
+
+        // Utility: Format Number with Commas (Tsh)
+        function formatTsh(num) {
+            const n = Math.round(Number(num) || 0);
+            return n.toLocaleString('en-US');
+        }
+
+        // Utility: Get Today's Date in Swahili DD/MM/YYYY format
+        function getTodayFormatted() {
+            const d = new Date();
+            const day = String(d.getDate()).padStart(2, '0');
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const year = d.getFullYear();
+            return `${day}/${month}/${year}`;
+        }
+
+        // Utility: Get Today's Date ISO YYYY-MM-DD (local time)
+        function getTodayISO() {
+            const d = new Date();
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        // Utility: Generate Unique ID
+        function genId(prefix = 'id') {
+            return `${prefix}_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+        }
+
+        // Load Data from localStorage
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state.data = {
+                        profile: parsed.profile || defaultData.profile,
+                        products: Array.isArray(parsed.products) ? parsed.products : defaultData.products,
+                        sales: Array.isArray(parsed.sales) ? parsed.sales : [],
+                        debts: Array.isArray(parsed.debts) ? parsed.debts : [],
+                        expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
+                    };
+                } else {
+                    state.data = JSON.parse(JSON.stringify(defaultData));
+                    saveData();
+                }
+            } catch (err) {
+                console.error('Error loading data:', err);
+                state.data = JSON.parse(JSON.stringify(defaultData));
+            }
+        }
+
+        // Save Data to localStorage
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+            } catch (err) {
+                showToast('Imeshindwa kuhifadhi data!', 'error');
+            }
+        }
+
+        // Deep Clone Helper
+        function clone(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        // Push to Undo Stack
+        function pushHistory(module) {
+            if (module === 'uza') {
+                state.history.uza.past.push(clone(state.posDraft));
+                if (state.history.uza.past.length > 20) state.history.uza.past.shift();
+                state.history.uza.future = [];
+            } else if (module === 'stoo') {
+                state.history.stoo.past.push(clone(state.data.products));
+                if (state.history.stoo.past.length > 20) state.history.stoo.past.shift();
+                state.history.stoo.future = [];
+            } else if (module === 'madeni') {
+                state.history.madeni.past.push(clone(state.data.debts));
+                if (state.history.madeni.past.length > 20) state.history.madeni.past.shift();
+                state.history.madeni.future = [];
+            } else if (module === 'matumizi') {
+                state.history.matumizi.past.push(clone(state.data.expenses));
+                if (state.history.matumizi.past.length > 20) state.history.matumizi.past.shift();
+                state.history.matumizi.future = [];
+            }
+        }
+
+        // Undo Action
+        function performUndo(module) {
+            const h = state.history[module];
+            if (!h || h.past.length === 0) {
+                showToast('Hakuna cha kurudisha nyuma', 'info');
+                return;
+            }
+            if (module === 'uza') {
+                h.future.push(clone(state.posDraft));
+                state.posDraft = h.past.pop();
+            } else if (module === 'stoo') {
+                h.future.push(clone(state.data.products));
+                state.data.products = h.past.pop();
+                saveData();
+            } else if (module === 'madeni') {
+                h.future.push(clone(state.data.debts));
+                state.data.debts = h.past.pop();
+                saveData();
+            } else if (module === 'matumizi') {
+                h.future.push(clone(state.data.expenses));
+                state.data.expenses = h.past.pop();
+                saveData();
+            }
+            renderCurrentScreen();
+            showToast('Imerudishwa nyuma');
+        }
+
+        // Redo Action
+        function performRedo(module) {
+            const h = state.history[module];
+            if (!h || h.future.length === 0) {
+                showToast('Hakuna cha kupeleka mbele', 'info');
+                return;
+            }
+            if (module === 'uza') {
+                h.past.push(clone(state.posDraft));
+                state.posDraft = h.future.pop();
+            } else if (module === 'stoo') {
+                h.past.push(clone(state.data.products));
+                state.data.products = h.future.pop();
+                saveData();
+            } else if (module === 'madeni') {
+                h.past.push(clone(state.data.debts));
+                state.data.debts = h.future.pop();
+                saveData();
+            } else if (module === 'matumizi') {
+                h.past.push(clone(state.data.expenses));
+                state.data.expenses = h.future.pop();
+                saveData();
+            }
+            renderCurrentScreen();
+            showToast('Imepelekwa mbele');
+        }
+
+        // Toast Notification
+        let toastTimer = null;
+        function showToast(msg, type = 'success') {
+            const el = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+            msgEl.textContent = msg;
+            if (type === 'error') {
+                iconEl.setAttribute('data-lucide', 'alert-circle');
+                iconEl.className = 'w-4 h-4 text-red-400';
+            } else if (type === 'info') {
+                iconEl.setAttribute('data-lucide', 'info');
+                iconEl.className = 'w-4 h-4 text-blue-400';
+            } else {
+                iconEl.setAttribute('data-lucide', 'check-circle');
+                iconEl.className = 'w-4 h-4 text-green-400';
+            }
+            lucide.createIcons();
+            el.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('hidden');
+            }, 2500);
+        }
+
+        // Update Top Header
+        function updateHeader() {
+            document.getElementById('headerShopName').textContent = state.data.profile.shopName || 'Dony-G Shop';
+            document.getElementById('headerOwnerName').textContent = state.data.profile.ownerName || 'Doni G - Mwenye Duka';
+        }
+
+        // Navigation
+        function navigate(screen) {
+            state.currentScreen = screen;
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-brandGreenLight', 'text-brandGreen', 'font-semibold');
+                btn.classList.add('text-slate-500');
+            });
+            const activeBtn = document.getElementById(`nav-${screen}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-500');
+                activeBtn.classList.add('bg-brandGreenLight', 'text-brandGreen', 'font-semibold');
+            }
+            renderCurrentScreen();
+        }
+
+        // Render Current Screen
+        function renderCurrentScreen() {
+            const main = document.getElementById('appMain');
+            if (state.currentScreen === 'home') main.innerHTML = renderHome();
+            else if (state.currentScreen === 'uza') main.innerHTML = renderUza();
+            else if (state.currentScreen === 'madeni') main.innerHTML = renderMadeni();
+            else if (state.currentScreen === 'matumizi') main.innerHTML = renderMatumizi();
+            else if (state.currentScreen === 'stoo') main.innerHTML = renderStoo();
+            else if (state.currentScreen === 'ripoti') main.innerHTML = renderRipoti();
+            lucide.createIcons();
+        }
+
+        // Reusable Compact Toolbar Component
+        function renderToolbar(module) {
+            const canUndo = state.history[module].past.length > 0;
+            const canRedo = state.history[module].future.length > 0;
+            return `
+                <div class="flex items-center justify-between gap-1 py-2 overflow-x-auto no-scrollbar">
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="handleToolbarAction('${module}', 'edit')" class="flex items-center gap-1 text-[11px] font-medium text-slate-700 hover:text-slateDark py-1 px-1.5 rounded-lg active:bg-slate-200">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i><span>Hariri</span>
+                        </button>
+                        <button onclick="handleToolbarAction('${module}', 'delete')" class="flex items-center gap-1 text-[11px] font-medium text-slate-700 hover:text-red-600 py-1 px-1.5 rounded-lg active:bg-slate-200">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Futa</span>
+                        </button>
+                        <button onclick="handleToolbarAction('${module}', 'add')" class="flex items-center gap-1 text-[11px] font-medium text-slate-700 hover:text-brandGreen py-1 px-1.5 rounded-lg active:bg-slate-200">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Ongeza</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="performUndo('${module}')" class="flex items-center gap-1 text-[11px] font-medium ${canUndo ? 'text-slate-700' : 'text-slate-300'} py-1 px-1.5 rounded-lg">
+                            <i data-lucide="undo-2" class="w-3.5 h-3.5"></i><span>Undo</span>
+                        </button>
+                        <button onclick=
